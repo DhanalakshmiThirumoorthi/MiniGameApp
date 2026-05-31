@@ -1,0 +1,159 @@
+To debug :
+
+Cmd D
+Inspect Remote JS 
+
+New approch
+
+PRESS J 
+
+Dev tools:
+
+sudo npm install -g react-d
+evtools
+
+react-devtools
+
+
+
+
+For TextInput field we have
+
+keyboardType='number-pad'
+autoCapitalize='none'
+autoCorrect={false}
+
+padding/margin Veritcal
+padding/margin Horizontal
+
+components from React Native
+LinearGradient - component with props as color={["#4e0329", "#ddb52f]} to dispaly mixed color gradient 
+<ImageBackground source={} resizeModal='cover' imageStyle={} style={} />
+Alert.alert('Invalid number',[{ text: 'OK' , style: 'destructive', onPress:resetHandler }])
+
+SafeAreaView -  if top nodge is there in ios, It provides view below it
+
+Dimensions - based on device width we can change stylings
+ const deviceWidth = Dimensions.get('window').width
+ cardStyle: {
+     marginTop: deviceWidth < 380 ? 18 : 36
+ }
+when we change the screen landscape ,  hook called automatically, we can write loigc inside it
+useWindowDimensions
+
+const { width, height } = useWindowDimensions()
+
+KeyboardAvoidingView
+When you focus on a TextInput, the keyboard pops up and may cover the input field.
+KeyboardAvoidingView shifts or resizes the layout to keep inputs visible.
+
+StatusBar from 'expo-status-bar'
+
+import { Platform } from react-native;
+
+Platform API -> Platform.OS === 'Android'  ? 10 : 12
+----
+import NavigationContainer from react-navigation/native & wrap the parent component
+<Stack.Navigator initialRouteName="ProductDetails">
+  <Stack.Screen name="AllProducts" component={AllProducts} /> 
+  <Stack.Screen name="ProductDetails" component={ProductDetails} /> // initial screen
+</Stack.Navigator>
+
+const ProductDetails = ({navigation}) => {
+
+    // 1 way
+    navigation.navigate(AllProducts)
+
+}
+
+import {useNavigation} from react-navigation/native
+const ProductDetails = () => {
+
+    const navigation = useNavigation();
+
+}
+
+@react-navigation/drawer
+
+similar to stack navigation, in left top instead of back button, 
+an hamburger menu is there where all list of available routes there, we can directly navigate tom it
+
+Bottom Naviagtor to configure icons in bottom of the page
+
+we can combine also ( Root navigator -> Drawer navigator -> Stack Navigator)
+-------
+
+navigator.navigate('/y'); -> has back button
+navigator.replace('/y) -> no back button
+
+
+Async storage:
+npm package @react-native-async-storage
+Storing data in device ( to remeber login credentials whenver user logs in)
+
+AsyncStorage.setitem('token',token);
+
+Native Device Features:
+
+Npm 
+ expo-image-picker - used to take pictures 
+ expo-location - to fetch user geo location
+
+react-native-maps
+  import MapView, { Marker } from 'react-native-maps';
+ <View style={styles.container}>
+      <MapView
+        style={styles.map}
+        initialRegion={{
+          latitude: 12.9716,
+          longitude: 77.5946,
+          latitudeDelta: 0.0922,
+          longitudeDelta: 0.0421,
+        }}
+      >
+        <Marker
+          coordinate={{ latitude: 12.9716, longitude: 77.5946 }}
+          title="Bangalore"
+          description="Marker example"
+        />
+      </MapView>
+    </View>
+
+expo libraries  can work without expo go loike native cli ?
+    Yes — Expo libraries like expo-image-picker and expo-location can work without Expo Go
+
+    🔑 1. Expo Go vs Native (React Native CLI / Bare Workflow)
+✅ In Expo Go
+Works out of the box
+No native setup needed
+Expo already includes these APIs internally
+✅ In Native CLI / Bare React Native
+
+Yes, you can still use them — but:
+
+👉 You must use Expo modules in “bare workflow”
+👉 That means:
+
+You install Expo packages
+You configure native code (Android/iOS)
+You run the app via Android Studio / Xcode (not Expo Go)
+🔧 2. How it works in Native CLI
+
+Expo has something called Expo Modules API, which allows using Expo libraries in non-Expo apps.
+
+Example:
+
+npm install expo
+npx install-expo-modules
+
+Then install packages:
+
+npx expo install expo-image-picker expo-location
+
+
+🚀 1. Core Difference (Big Picture)
+Area	iOS	Android
+Build Tool	Xcode	Android Studio
+Upload Portal	App Store Connect	Google Play Console
+Approval	Manual review (strict)	Mostly automated (faster)
+Release Speed	Slow (1–3 days)	Fast (minutes–hours)
